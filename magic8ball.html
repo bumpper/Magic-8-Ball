@@ -69,6 +69,7 @@
             background-color: #f0f0f0;
             font-family: Arial, sans-serif;
             transition: background-color 0.3s;
+            touch-action: manipulation;
         }
         body.dark-mode {
             background-color: #1a1a1a;
@@ -106,6 +107,7 @@
         .message {
             width: 300px;
             height: 300px;
+            --msg-size: 28px;
             background-color: #000000;
             border-radius: 50%;
             display: flex;
@@ -132,7 +134,7 @@
                 opacity: 1;
             }
             100% {
-                font-size: 28px;
+                font-size: var(--msg-size);
                 filter: blur(0px);
                 transform: translateY(0);
                 opacity: 1;
@@ -226,6 +228,47 @@
             border-top-color: #888;
             border-left-color: #888;
         }
+        @media (max-width: 600px), (pointer: coarse) {
+            .help-btn {
+                top: 12px;
+                right: 10px;
+                width: 48px;
+                height: 48px;
+                padding: 0;
+                font-size: 22px;
+            }
+            .toggle-switch {
+                top: 17px;
+                right: 68px;
+                width: 64px;
+                height: 38px;
+                border-radius: 38px;
+            }
+            .toggle-switch::before {
+                top: 3px;
+                left: 2px;
+                width: 30px;
+                height: 30px;
+            }
+            .toggle-switch.active::before { transform: translateX(28px); }
+            .toggle-switch .mode-icon { width: 17px; height: 17px; }
+            .toggle-switch .sun { right: 9px; }
+            .toggle-switch .moon { left: 9px; }
+            .magic-8-ball {
+                width: min(600px, 92vw, 80vh);
+                height: min(600px, 92vw, 80vh);
+            }
+            .magic-8-ball::after {
+                width: 67%;
+                height: 13%;
+                bottom: -8%;
+            }
+            .message {
+                width: 50%;
+                height: 50%;
+                --msg-size: 22px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -305,6 +348,57 @@
 		});
 
 		magic8Ball.addEventListener('click', shakeBall);
+
+		let lastMotion = null;
+		let lastShakeAt = 0;
+		let strongSamples = 0;
+		let motionActive = false;
+		const SHAKE_SPEED_THRESHOLD = 1200;
+
+		function onDeviceMotion(e) {
+		    const acc = e.accelerationIncludingGravity || e.acceleration;
+		    if (!acc || acc.x === null) return;
+		    const now = Date.now();
+		    if (lastMotion) {
+		        const dt = now - lastMotion.t;
+		        if (dt > 0) {
+		            const dx = acc.x - lastMotion.x;
+		            const dy = acc.y - lastMotion.y;
+		            const dz = acc.z - lastMotion.z;
+		            const speed = Math.sqrt(dx * dx + dy * dy + dz * dz) / dt * 1000;
+		            strongSamples = speed > SHAKE_SPEED_THRESHOLD ? strongSamples + 1 : 0;
+		            if (strongSamples >= 2 && now - lastShakeAt > 1500) {
+		                lastShakeAt = now;
+		                strongSamples = 0;
+		                shakeBall();
+		            }
+		        }
+		    }
+		    lastMotion = { x: acc.x, y: acc.y, z: acc.z, t: now };
+		}
+
+		function startShakeDetection() {
+		    if (motionActive) return;
+		    motionActive = true;
+		    window.addEventListener('devicemotion', onDeviceMotion);
+		}
+
+		if (typeof DeviceMotionEvent !== 'undefined') {
+		    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+		        // iOS (all browsers use WebKit) needs a user gesture to grant motion access
+		        DeviceMotionEvent.requestPermission().then((state) => {
+		            if (state === 'granted') startShakeDetection();
+		        }).catch(() => {});
+		        document.addEventListener('click', () => {
+		            if (motionActive) return;
+		            DeviceMotionEvent.requestPermission().then((state) => {
+		                if (state === 'granted') startShakeDetection();
+		            }).catch(() => {});
+		        }, { once: true });
+		    } else {
+		        startShakeDetection();
+		    }
+		}
 
 		// Apply dark mode setting on page load
 		applyToggleState(localStorage.getItem('darkMode') === 'true');
