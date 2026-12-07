@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic 8 Ball Help - How to Use It &amp; Its History</title>
+    <meta name="rating" content="general">
+    <meta name="description" content="How to use the Magic 8 Ball app, the story behind the classic toy, all 20 answers, tips for better questions and fun ways to play.">
+    <meta name="keywords" content="Magic 8 Ball, how to use, help, history, answers, fortune teller, decision maker">
+    <meta name="robots" content="FOLLOW,INDEX">
+    <link rel="canonical" href="https://radius.center/magic8ball/help.html">
+    <link rel="SHORTCUT ICON" href="favicon.png" />
+    <style>
+        html { -webkit-text-size-adjust: 100%; }
+        body {
+            margin: 0;
+            padding: 92px 16px 56px;
+            background-color: #f0f0f0;
+            color: #222;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 17px;
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e8e8e8;
+            color-scheme: dark;
+        }
+        main { max-width: 780px; margin: 0 auto; }
+        h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; line-height: 1.2; }
+        .tagline { margin: 0 0 28px; font-size: 18px; color: #666; }
+        body.dark-mode .tagline { color: #a8a8a8; }
+        .card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 26px 30px;
+            margin: 0 0 22px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+        body.dark-mode .card {
+            background-color: #232323;
+            border-color: #3a3a3a;
+            box-shadow: none;
+        }
+        .card.intro { border-top: 4px solid #5555ff; }
+        h2 { font-size: 22px; margin: 0 0 14px; }
+        h2:first-child { margin-top: 0; }
+        h3 { font-size: 15px; margin: 22px 0 8px; text-transform: uppercase; letter-spacing: 0.07em; color: #5555ff; }
+        body.dark-mode h3 { color: #9b9bff; }
+        p { margin: 0 0 14px; }
+        p:last-child { margin-bottom: 0; }
+        a { color: #4040dd; }
+        body.dark-mode a { color: #9b9bff; }
+        .steps { counter-reset: step; list-style: none; padding: 0; margin: 18px 0 0; }
+        .steps li { position: relative; padding: 3px 0 18px 52px; counter-increment: step; }
+        .steps li:last-child { padding-bottom: 0; }
+        .steps li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 2px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background-color: #5555ff;
+            color: #fff;
+            font-weight: bold;
+            font-size: 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .steps strong { display: block; margin-bottom: 2px; }
+        .note {
+            margin: 20px 0 0;
+            padding: 14px 16px;
+            background-color: #eef0ff;
+            border-left: 4px solid #5555ff;
+            border-radius: 0 8px 8px 0;
+            font-size: 15.5px;
+        }
+        body.dark-mode .note { background-color: #1d2440; }
+        .answers {
+            display: grid;
+            gap: 16px;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            margin-top: 16px;
+        }
+        .answer-group { border: 1px solid #ddd; border-radius: 10px; padding: 14px 16px; }
+        body.dark-mode .answer-group { border-color: #3a3a3a; background-color: #282828; }
+        .answer-group h3 { margin: 0 0 10px; }
+        .answer-group ul { margin: 0; padding-left: 18px; }
+        .answer-group li { margin: 0 0 6px; font-size: 15px; }
+        .answer-group .pos { color: #2f7d4f; }
+        .answer-group .mid { color: #8a6d1d; }
+        .answer-group .neg { color: #a33a34; }
+        body.dark-mode .answer-group .pos { color: #7cd6a0; }
+        body.dark-mode .answer-group .mid { color: #e0bf6a; }
+        body.dark-mode .answer-group .neg { color: #ff9b93; }
+        .odds {
+            display: flex;
+            height: 24px;
+            border-radius: 999px;
+            overflow: hidden;
+            margin: 16px 0 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .odds span { display: flex; align-items: center; justify-content: center; }
+        .odds .yes { width: 50%; background-color: #2f9e5f; }
+        .odds .maybe { width: 25%; background-color: #b8860b; }
+        .odds .no { width: 25%; background-color: #b34a43; }
+        .odds-caption { font-size: 14px; color: #666; margin: 0 0 4px; }
+        body.dark-mode .odds-caption { color: #a8a8a8; }
+        ul.tips { margin: 0; padding-left: 20px; }
+        ul.tips li { margin: 0 0 12px; }
+        ul.tips li:last-child { margin-bottom: 0; }
+        details { border-top: 1px solid #e4e4e4; padding: 12px 0; }
+        details:first-of-type { border-top: 0; padding-top: 0; }
+        details:last-of-type { padding-bottom: 0; }
+        summary { cursor: pointer; font-weight: bold; }
+        summary::marker { color: #5555ff; }
+        summary:focus-visible { outline: 2px solid #5555ff; outline-offset: 2px; }
+        details p { margin: 10px 0 0; color: #444; }
+        body.dark-mode details { border-top-color: #3a3a3a; }
+        body.dark-mode details p { color: #bdbdbd; }
+        footer { max-width: 780px; margin: 0 auto; text-align: center; font-size: 14px; color: #777; }
+        body.dark-mode footer { color: #999; }
+        footer p { margin: 0 0 6px; }
+
+        .toggle-switch {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: inline-block;
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        .toggle-switch::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 21px;
+            height: 21px;
+            background-color: #fff;
+            border-radius: 50%;
+            transition: transform 0.5s;
+            z-index: 1;
+        }
+        .toggle-switch.active { background-color: #5555ff; }
+        .toggle-switch.active::before { transform: translateX(25px); }
+        .toggle-switch .mode-icon {
+            position: absolute;
+            top: 50%;
+            z-index: 0;
+            width: 12px;
+            height: 12px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .toggle-switch .sun { right: 6px; color: #ffd75e; }
+        .toggle-switch .moon { left: 6px; color: #ffffff; }
+        .toggle-switch:focus-visible { outline: 2px solid #5555ff; outline-offset: 2px; }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            height: 25px;
+            box-sizing: border-box;
+            padding: 0 14px;
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            white-space: nowrap;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+        .back-btn:hover { background-color: #e0e0e0; }
+        .dark-mode .back-btn {
+            background-color: #444;
+            color: #fff;
+            border: 1px solid #555;
+            border-top-color: #888;
+            border-left-color: #888;
+        }
+        .dark-mode .back-btn:hover { background-color: #555; }
+        @media (max-width: 600px), (pointer: coarse) {
+            body { padding: 84px 12px 40px; font-size: 18px; }
+            h1 { font-size: 30px; }
+            .tagline { font-size: 18px; }
+            .card { padding: 22px 18px; border-radius: 12px; }
+            h2 { font-size: 22px; }
+            h3 { font-size: 16px; }
+            .steps li { padding-left: 50px; }
+            .steps li::before { width: 32px; height: 32px; }
+            .note { font-size: 17px; }
+            .answer-group li { font-size: 17px; }
+            .odds { height: 30px; font-size: 13px; }
+            .odds-caption { font-size: 15px; }
+            details p { color: #444; }
+            .back-btn { top: 12px; left: 10px; height: 48px; padding: 0 16px; font-size: 16px; }
+            .toggle-switch { top: 17px; right: 10px; width: 64px; height: 38px; border-radius: 38px; }
+            .toggle-switch::before { top: 3px; left: 2px; width: 30px; height: 30px; }
+            .toggle-switch.active::before { transform: translateX(28px); }
+            .toggle-switch .mode-icon { width: 17px; height: 17px; }
+            .toggle-switch .sun { right: 9px; }
+            .toggle-switch .moon { left: 9px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="dark-mode-toggle" class="toggle-switch" role="switch" aria-checked="false" aria-label="Dark mode" tabindex="0">
+        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.1 3.1l1 1M11.9 11.9l1 1M12.9 3.1l-1 1M4.1 11.9l-1 1"/></g></svg>
+        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
+    </div>
+    <a href="magic8ball.html" class="back-btn">&larr; Back to the ball</a>
+
+    <main>
+        <h1>Magic 8 Ball Help</h1>
+        <p class="tagline">How to use the ball, where it came from, and a few fun ways to play.</p>
+
+        <section class="card intro" id="how-to-use">
+            <h2>How to use it</h2>
+            <p>This app is a free online version of the classic Magic 8 Ball toy. Ask it a yes-or-no question and it answers with one of the 20 traditional replies &mdash; a playful nudge when you are stuck, a fun way to settle lighthearted debates, or a quick icebreaker.</p>
+            <ol class="steps">
+                <li><strong>Ask a yes-or-no question.</strong> Think it clearly or say it aloud, for example: &ldquo;Should I call them today?&rdquo;</li>
+                <li><strong>Tap the ball.</strong> On a phone you can also give the device a firm shake.</li>
+                <li><strong>Read your answer.</strong> The reply floats up in the window.</li>
+                <li><strong>Ask again whenever you like.</strong> Every tap picks a fresh, random answer.</li>
+            </ol>
+            <p class="note">On a phone, your browser may ask for permission to use the motion sensor on your first tap, so you can shake the ball. Allow it to use the shake feature; if you decline, tapping still works. Motion access requires a secure (HTTPS) connection.</p>
+        </section>
+
+        <section class="card" id="history">
+            <h2>A little history</h2>
+            <h3>An idea from a Cincinnati living room</h3>
+            <p>The Magic 8 Ball was invented in 1946 by Albert C. Carter, whose mother worked as a clairvoyant and used a spirit-writing device. Carter built a liquid-filled cylinder he called the Syco-Seer, in which an answer would float into view when it was turned over.</p>
+            <h3>From cylinder to billiard ball</h3>
+            <p>With investors Max Levinson and Abe Bookman &mdash; who together formed Alabe Crafts &mdash; the device was briefly sold as an iridescent crystal ball. Then in 1950, Chicago&rsquo;s Brunswick Billiards asked Alabe to make a version shaped like the familiar black-and-white 8 ball. The icon was born.</p>
+            <h3>How the real toy works</h3>
+            <p>Inside the plastic sphere sits a white 20-sided die (an icosahedron) floating in dark-blue dyed alcohol. Each face carries one of the answers in raised letters. Turn the ball window-up and a face presses against the window; the raised letters displace the dye, so the reply appears as white wording on blue. A 1975 patent added a clever inverted funnel that keeps bubbles from forming.</p>
+            <h3>The 20 answers</h3>
+            <p>Dr. Lucien Cohen, a psychology professor at the University of Cincinnati, wrote the original 20 responses: 10 affirmative, 5 non-committal and 5 negative. They have barely changed since.</p>
+            <h3>Still going strong</h3>
+            <p>Alabe sold the toy to Ideal Toys in 1971; Tyco took over in 1987 and Mattel in 1997. About a million were sold a year as of 2015, and the ball earned a spot in the National Toy Hall of Fame in 2018. It even had a famous cameo in <em>Toy Story</em> (1995), where it told Woody &ldquo;Don&rsquo;t count on it.&rdquo;</p>
+            <p><a href="https://en.wikipedia.org/wiki/Magic_8_Ball" target="_blank" rel="noopener">Learn more about the Magic 8 Ball on Wikipedia &rarr;</a></p>
+        </section>
+
+        <section class="card" id="answers">
+            <h2>The 20 answers</h2>
+            <div class="odds" role="img" aria-label="Answer odds: 50 percent positive, 25 percent non-committal, 25 percent negative">
+                <span class="yes">50% yes</span>
+                <span class="maybe">25% maybe</span>
+                <span class="no">25% no</span>
+            </div>
+            <p class="odds-caption">Each tap chooses one of the replies at random. With ten positive, five non-committal and five negative answers, the odds are 50% yes, 25% maybe, 25% no.</p>
+            <div class="answers">
+                <div class="answer-group">
+                    <h3 class="pos">Positive &middot; 10</h3>
+                    <ul>
+                        <li>It is certain</li>
+                        <li>It is decidedly so</li>
+                        <li>Without a doubt</li>
+                        <li>Yes definitely</li>
+                        <li>You may rely on it</li>
+                        <li>As I see it, yes</li>
+                        <li>Most likely</li>
+                        <li>Outlook good</li>
+                        <li>Yes</li>
+                        <li>Signs point to yes</li>
+                    </ul>
+                </div>
+                <div class="answer-group">
+                    <h3 class="mid">Non-committal &middot; 5</h3>
+                    <ul>
+                        <li>Reply hazy, try again</li>
+                        <li>Ask again later</li>
+                        <li>Better not tell you now</li>
+                        <li>Cannot predict now</li>
+                        <li>Concentrate and ask again</li>
+                    </ul>
+                </div>
+                <div class="answer-group">
+                    <h3 class="neg">Negative &middot; 5</h3>
+                    <ul>
+                        <li>Don&rsquo;t count on it</li>
+                        <li>My reply is no</li>
+                        <li>My sources say no</li>
+                        <li>Outlook not so good</li>
+                        <li>Very doubtful</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="card" id="tips">
+            <h2>Tips for better questions</h2>
+            <ul class="tips">
+                <li><strong>Make it yes-or-no.</strong> &ldquo;Will I enjoy the movie?&rdquo; works; &ldquo;What movie should I watch?&rdquo; does not.</li>
+                <li><strong>Be specific and actionable.</strong> &ldquo;Should I go for a walk now?&rdquo; gives you something to act on.</li>
+                <li><strong>Ask one thing at a time.</strong> Multi-part questions get muddy answers &mdash; and the ball only has 20 replies to work with.</li>
+                <li><strong>Notice your reaction.</strong> If an answer disappoints you, you may have already decided. That is useful information.</li>
+                <li><strong>Best of three, for fun.</strong> Real decisions are still yours; treat replies as a nudge, not a verdict.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="fun">
+            <h2>Fun ways to use it</h2>
+            <ul class="tips">
+                <li><strong>Icebreaker.</strong> Ask a silly question at a party or meeting and let the ball answer.</li>
+                <li><strong>Creative spark.</strong> Give a character a dilemma and let the ball choose the plot twist.</li>
+                <li><strong>Daily question.</strong> Ask one light question each morning and make it a small ritual.</li>
+                <li><strong>Chore roulette.</strong> &ldquo;Should we order pizza tonight?&rdquo; settles dinner debates fast.</li>
+                <li><strong>Journaling prompt.</strong> Ask a question, write the answer, then write why you agree or disagree.</li>
+                <li><strong>Photo prop.</strong> A glowing answer makes a great snapshot.</li>
+            </ul>
+        </section>
+
+        <section class="card" id="faq">
+            <h2>Frequently asked questions</h2>
+            <details>
+                <summary>Does the ball remember my questions?</summary>
+                <p>No. Answers are chosen in your browser, nothing is sent anywhere, and nothing is saved except your light or dark preference.</p>
+            </details>
+            <details>
+                <summary>Why does my phone ask for motion access?</summary>
+                <p>iOS browsers require a tap-initiated permission prompt before a page may listen to the motion sensor. Grant it once to enable shake-to-answer; tapping the ball always works without it.</p>
+            </details>
+            <details>
+                <summary>Does asking again improve my odds?</summary>
+                <p>No. Every tap is an independent random pick from the same 20 answers. Ask again for fun, not for a different fate.</p>
+            </details>
+            <details>
+                <summary>Does a harder shake change the answer?</summary>
+                <p>No. The shake threshold only registers a deliberate shake; the reply is random either way.</p>
+            </details>
+            <details>
+                <summary>Is this the real Magic 8 Ball?</summary>
+                <p>It is a free web tribute using the classic 20 responses. It is not affiliated with or endorsed by Mattel, the current maker of the toy.</p>
+            </details>
+            <details>
+                <summary>Can the ball make real decisions for me?</summary>
+                <p>Please don&rsquo;t. It is entertainment. For health, legal, financial or safety questions, ask a qualified professional &mdash; not a plastic sphere (or a website that imitates one).</p>
+            </details>
+        </section>
+    </main>
+
+    <footer>
+        <p>For entertainment only. No fortunes, bets or life choices guaranteed.</p>
+        <p><a href="magic8ball.html">Back to the Magic 8 Ball</a></p>
+    </footer>
+
+    <script>
+        const darkModeToggle = document.getElementById('dark-mode-toggle');
+        const body = document.body;
+
+        function applyToggleState(dark) {
+            body.classList.toggle('dark-mode', dark);
+            darkModeToggle.classList.toggle('active', dark);
+            darkModeToggle.setAttribute('aria-checked', dark ? 'true' : 'false');
+        }
+
+        darkModeToggle.addEventListener('click', () => {
+            const dark = !body.classList.contains('dark-mode');
+            applyToggleState(dark);
+            localStorage.setItem('darkMode', dark ? 'true' : 'false');
+        });
+
+        darkModeToggle.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                darkModeToggle.click();
+            }
+        });
+
+        applyToggleState(localStorage.getItem('darkMode') === 'true');
+    </script>
+</body>
+</html>
