@@ -5,10 +5,145 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Magic 8 Ball Help - How to Use It &amp; Its History</title>
     <meta name="rating" content="general">
+    <meta name="author" content="Radius.Center">
     <meta name="description" content="How to use the Magic 8 Ball app, the story behind the classic toy, all 20 answers, tips for better questions and fun ways to play.">
     <meta name="keywords" content="Magic 8 Ball, how to use, help, history, answers, fortune teller, decision maker">
     <meta name="robots" content="FOLLOW,INDEX">
+    <meta name="theme-color" id="theme-color" content="#f0f0f0">
     <link rel="canonical" href="https://radius.center/magic8ball/help.html">
+    <link rel="alternate" hreflang="en" href="https://radius.center/magic8ball/help.html">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Magic 8 Ball Help - How to Use It &amp; Its History">
+    <meta property="og:description" content="How to use the Magic 8 Ball app, the story behind the classic toy, all 20 answers, tips for better questions and fun ways to play.">
+    <meta property="og:url" content="https://radius.center/magic8ball/help.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Radius.Center">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://radius.center/magic8ball/magic8ball.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Black Magic 8 Ball with its white answer window">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Magic 8 Ball Help - How to Use It &amp; Its History">
+    <meta name="twitter:description" content="How to use the Magic 8 Ball app, its history, all 20 answers, question tips and fun ways to play.">
+    <meta name="twitter:image" content="https://radius.center/magic8ball/magic8ball.png">
+    <meta name="twitter:image:alt" content="Black Magic 8 Ball with its white answer window">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://radius.center/magic8ball/help.html",
+          "url": "https://radius.center/magic8ball/help.html",
+          "name": "Magic 8 Ball Help - How to Use It & Its History",
+          "description": "How to use the Magic 8 Ball app, the story behind the classic toy, all 20 answers, tips for better questions and fun ways to play.",
+          "inLanguage": "en",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "Radius.Center",
+            "url": "https://radius.center"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "name": "Magic 8 Ball",
+            "url": "https://radius.center/magic8ball/magic8ball.html"
+          },
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://radius.center/magic8ball/magic8ball.png",
+            "width": 900,
+            "height": 900
+          }
+        },
+        {
+          "@type": "HowTo",
+          "name": "How to use the Magic 8 Ball",
+          "step": [
+            {
+              "@type": "HowToStep",
+              "name": "Ask a yes-or-no question",
+              "text": "Think it clearly or say it aloud, for example: \"Should I call them today?\""
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Tap the ball",
+              "text": "On a phone you can also give the device a firm shake."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Read your answer",
+              "text": "The reply floats up in the window."
+            },
+            {
+              "@type": "HowToStep",
+              "name": "Ask again whenever you like",
+              "text": "Every tap picks a fresh, random answer."
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Does the ball remember my questions?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Answers are chosen in your browser, nothing is sent anywhere, and nothing is saved except your light or dark preference."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Why does my phone ask for motion access?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "iOS browsers require a tap-initiated permission prompt before a page may listen to the motion sensor. Grant it once to enable shake-to-answer; tapping the ball always works without it."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does asking again improve my odds?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. Every tap is an independent random pick from the same 20 answers. Ask again for fun, not for a different fate."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does a harder shake change the answer?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The shake threshold only registers a deliberate shake; the reply is random either way."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this the real Magic 8 Ball?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "It is a free web tribute using the classic 20 responses. It is not affiliated with or endorsed by Mattel, the current maker of the toy."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the ball make real decisions for me?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Please don't. It is entertainment. For health, legal, financial or safety questions, ask a qualified professional — not a plastic sphere (or a website that imitates one)."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     <link rel="SHORTCUT ICON" href="favicon.png" />
     <style>
         html { -webkit-text-size-adjust: 100%; }
@@ -373,6 +508,7 @@
             body.classList.toggle('dark-mode', dark);
             darkModeToggle.classList.toggle('active', dark);
             darkModeToggle.setAttribute('aria-checked', dark ? 'true' : 'false');
+            document.getElementById('theme-color').content = dark ? '#1a1a1a' : '#f0f0f0';
         }
 
         darkModeToggle.addEventListener('click', () => {
