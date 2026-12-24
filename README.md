@@ -6,12 +6,10 @@ traditional answers floats up in the window.
 
 ![Magic 8 Ball](magic8ball.png)
 
-## Try it
+**Live version:** <https://radius.center/magic8ball/>
 
-Open `magic8ball.html` in any modern browser, or try it live at
-<https://radius.center/magic8ball/>.
-
-No build step, no frameworks, no dependencies — just HTML, CSS and a little JavaScript.
+Current version: **1.5.0** — see [Version history](#version-history) and the
+[version badge on the help page](https://radius.center/magic8ball/help.html).
 
 ## Features
 
@@ -24,6 +22,12 @@ No build step, no frameworks, no dependencies — just HTML, CSS and a little Ja
 - **Sound and animation** — the ball shakes and answers float up, with a shake sound.
 - **Help page** — `help.html` explains how to use the app, the toy's history, all 20
   answers, question tips and fun ways to play.
+- **Android app** — `magic8ball.apk` packages the live site as a Trusted Web Activity
+  (see [Android app](#android-app)).
+- **Self-host installer** — `INSTALL.sh` (macOS/Linux) and `INSTALL.ps1` (Windows) fetch
+  the latest version from GitHub into a local web server.
+- **Version tracking** — `VERSION` is the source of truth for the app, the help page,
+  this README and the Android package.
 
 ## How to use it
 
@@ -73,13 +77,91 @@ of Fame in 2018. It even had a famous cameo in *Toy Story* (1995), where it told
 Read more in the app's [help page](help.html) or on
 [Wikipedia](https://en.wikipedia.org/wiki/Magic_8_Ball).
 
+## Install it on your own web server
+
+Magic 8 Ball is static HTML and JavaScript: it needs **no Node.js, PHP, or database** —
+only **Git** (to fetch the app from GitHub) and a **web server** (Apache, Nginx, or IIS on
+Windows).
+
+Two installers are included because Windows and Unix systems do not share a built-in
+scripting runtime — there is no single script that runs out of the box on all three:
+
+| OS | Script | Run it with |
+| --- | --- | --- |
+| Windows | `INSTALL.ps1` | PowerShell (as Administrator, so IIS and `C:\inetpub` can be written): `powershell -ExecutionPolicy Bypass -File .\INSTALL.ps1` |
+| macOS | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `bash INSTALL.sh`) |
+| Linux | `INSTALL.sh` | Terminal: `./INSTALL.sh` (or `sudo bash INSTALL.sh`) |
+
+Each script:
+
+1. Detects the operating system and package manager (apt, dnf, yum, pacman, zypper, Homebrew, winget/Chocolatey, IIS on Windows).
+2. Checks the pre-requirements — Git and a web server (Apache or Nginx on macOS/Linux, IIS on Windows).
+3. If something is missing, explains that it is needed and asks before installing the latest stable version. If it is already installed, checks whether a newer stable version is available and asks whether you would like to upgrade — the upgrade is optional.
+4. Clones the latest version of the app from `https://github.com/bumpper/Magic-8-Ball.git` and copies it into the web server's document root in a folder named `magic8ball`, e.g. `/var/www/html/magic8ball`, `/Library/WebServer/Documents/magic8ball`, or `C:\inetpub\wwwroot\magic8ball`.
+5. Prints the installed version, folder, URL (`http://localhost/magic8ball/`), help page and Android APK link when finished.
+
+Options: `--yes` / `-Yes` accept the prompts non-interactively, `--dry-run` / `-DryRun`
+show what would happen without changing anything, and `--webroot DIR` / `-WebRoot DIR`
+override the detected document root. `INSTALL.sh` also accepts `--server apache|nginx`.
+
+## Android app
+
+`magic8ball.apk` is the Magic 8 Ball web app wrapped as an Android Trusted Web Activity,
+pointing at `https://radius.center/magic8ball/`. It opens full-screen without browser
+controls and always shows the live site, so web updates appear in the installed app
+automatically. The APK's `versionName` mirrors the web app's version (`VERSION`) and its
+`versionCode` is `major*10000 + minor*100 + patch`.
+
+- Download or sideload: `https://radius.center/magic8ball/magic8ball.apk` — copy it to the
+  phone and tap it, or `adb install magic8ball.apk`.
+- Package: `center.radius.magic8ball`; the signing certificate SHA-256 is verified through
+  `https://radius.center/.well-known/assetlinks.json`.
+- Rebuilt on every release: bump `VERSION`, update the version badge and README, then run
+  the Android build (`magic8ball-android/build-apk.sh` on the maintainer's PC), which
+  regenerates the APK as `magic8ball.apk` and copies it into this folder.
+- iOS: `magic8ball.ipa` is only packaged on a macOS machine with Xcode (via the sibling
+  `magic8ball-ios/build-ipa.sh`); it is skipped on Windows until the update is run from a Mac.
+
+## Version history
+
+Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes
+and housekeeping bump the patch version. `VERSION` is the source of truth. On every
+update, the same number must be updated in all of these places:
+
+1. `VERSION`
+2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
+3. The version badge at the top of `help.html` and the `app-version` meta tags in `magic8ball.html` and `help.html`
+4. The Android `versionName` (via `magic8ball-android/build-apk.sh`, which reads `VERSION`)
+
+The app was unversioned until 1.5.0. Earlier versions below are reconstructed from the
+repository history:
+
+| Version | Date | Changes |
+| --- | --- | --- |
+| 1.0.0 | 2025-10-02 | Initial release: the 20 classic answers, tap to shake, light/dark mode, shake sound and float-up reveal animation |
+| 1.1.0 | 2025-10-04 | Answers "come into focus": blur and float-up transition when a reply appears |
+| 1.1.1 | 2025-10-05 | Ball drop shadow for appearance |
+| 1.2.0 | 2025-10-10 | Optional Tauri desktop wrapper configs (`tauri/`) |
+| 1.2.1 | 2025-10-14 | Updated icon set (`favicon.png` and Tauri icons) |
+| 1.2.2 | 2025-11-09 | Tauri package update |
+| 1.2.3 | 2026-07-14 | Visual Studio solution files added |
+| 1.3.0 | 2026-11-26 | Restyled dark/light toggle switch with sun and moon icons and keyboard support; restyled help button |
+| 1.4.0 | 2026-12-06 | Mobile display: enlarged controls, ball sized to the screen, smaller answer circle; shake-to-answer with first-tap motion permission on iOS; new help page; `index.html` redirect with mobile viewport; refreshed ball artwork |
+| 1.4.1 | 2026-12-07 | README, SEO metadata and structured data |
+| 1.5.0 | 2026-12-23 | Version tracking (`VERSION`); version badge at the top of the help page; installers (`INSTALL.sh`, `INSTALL.ps1`); web manifest and icons; Android APK (`magic8ball.apk`) and iOS project (`magic8ball-ios`) |
+
 ## Files
 
 | File | Purpose |
 | --- | --- |
 | `magic8ball.html` | The app (self-contained HTML/CSS/JS) |
 | `index.html` | Landing page that redirects to `magic8ball.html` with a mobile viewport |
-| `help.html` | Help, history, answers, tips and FAQ |
+| `help.html` | Help, history, answers, tips and FAQ, with the version badge at the top |
+| `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), read by the release process and Android build |
+| `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512) |
+| `magic8ball.apk` | Android Trusted Web Activity package of the live app |
+| `INSTALL.sh` | Installer for macOS and Linux |
+| `INSTALL.ps1` | Installer for Windows |
 | `magic8ball.png` | The ball artwork |
 | `shake.wav` | Shake sound |
 | `favicon.png`, `favicon.ico` | Site icons |
@@ -98,7 +180,8 @@ npx serve .
 python -m http.server
 ```
 
-Tapping the ball works everywhere, even over `file://`.
+Tapping the ball works everywhere, even over `file://` (except on iOS Safari, where
+motion permission needs HTTPS).
 
 ## License
 

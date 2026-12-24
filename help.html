@@ -6,6 +6,7 @@
     <title>Magic 8 Ball Help - How to Use It &amp; Its History</title>
     <meta name="rating" content="general">
     <meta name="author" content="Radius.Center">
+    <meta name="app-version" content="1.5.0">
     <meta name="description" content="How to use the Magic 8 Ball app, the story behind the classic toy, all 20 answers, tips for better questions and fun ways to play.">
     <meta name="keywords" content="Magic 8 Ball, how to use, help, history, answers, fortune teller, decision maker">
     <meta name="robots" content="FOLLOW,INDEX">
@@ -53,6 +54,7 @@
           "about": {
             "@type": "WebApplication",
             "name": "Magic 8 Ball",
+            "softwareVersion": "1.5.0",
             "url": "https://radius.center/magic8ball/magic8ball.html"
           },
           "primaryImageOfPage": {
@@ -145,6 +147,9 @@
     }
     </script>
     <link rel="SHORTCUT ICON" href="favicon.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
     <style>
         html { -webkit-text-size-adjust: 100%; }
         body {
@@ -164,6 +169,24 @@
         }
         main { max-width: 780px; margin: 0 auto; }
         h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; line-height: 1.2; }
+        .version {
+            display: inline-block;
+            margin: 0 0 10px;
+            padding: 3px 11px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 0.03em;
+            line-height: 1.5;
+            color: #4040dd;
+            background-color: rgba(85, 85, 255, 0.10);
+            border: 1px solid rgba(85, 85, 255, 0.40);
+        }
+        body.dark-mode .version {
+            color: #9b9bff;
+            background-color: rgba(155, 155, 255, 0.12);
+            border-color: rgba(155, 155, 255, 0.45);
+        }
         .tagline { margin: 0 0 28px; font-size: 18px; color: #666; }
         body.dark-mode .tagline { color: #a8a8a8; }
         .card {
@@ -366,6 +389,7 @@
     <a href="magic8ball.html" class="back-btn">&larr; Back to the ball</a>
 
     <main>
+        <p class="version">Version 1.5.0</p>
         <h1>Magic 8 Ball Help</h1>
         <p class="tagline">How to use the ball, where it came from, and a few fun ways to play.</p>
 

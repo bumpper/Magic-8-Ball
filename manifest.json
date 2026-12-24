@@ -1,0 +1,19 @@
+{
+  "name": "Magic 8 Ball",
+  "short_name": "Magic 8 Ball",
+  "description": "Ask any question and shake the Magic 8 Ball for mystical answers.",
+  "id": "./",
+  "start_url": "./magic8ball.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#f0f0f0",
+  "theme_color": "#f0f0f0",
+  "categories": ["entertainment", "lifestyle"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
