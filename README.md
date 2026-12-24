@@ -117,10 +117,14 @@ automatically. The APK's `versionName` mirrors the web app's version (`VERSION`)
 - Package: `center.radius.magic8ball`; the signing certificate SHA-256 is verified through
   `https://radius.center/.well-known/assetlinks.json`.
 - Rebuilt on every release: bump `VERSION`, update the version badge and README, then run
-  the Android build (`magic8ball-android/build-apk.sh` on the maintainer's PC), which
+  the Android build (`magic8ball-android/build-apk.sh` in this folder), which
   regenerates the APK as `magic8ball.apk` and copies it into this folder.
-- iOS: `magic8ball.ipa` is only packaged on a macOS machine with Xcode (via the sibling
-  `magic8ball-ios/build-ipa.sh`); it is skipped on Windows until the update is run from a Mac.
+- iOS: `magic8ball.ipa` is only packaged on a macOS machine with Xcode (via
+  `magic8ball-ios/build-ipa.sh` in this folder); it is skipped on Windows until the update
+  is run from a Mac.
+- The `magic8ball-android/` and `magic8ball-ios/` build projects live inside this folder
+  for local use and are listed in `.gitignore`, so they are not committed or deployed
+  (the Android folder holds the private signing key).
 
 ## Version history
 
