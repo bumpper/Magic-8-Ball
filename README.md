@@ -24,10 +24,12 @@ Current version: **1.5.0** — see [Version history](#version-history) and the
   answers, question tips and fun ways to play.
 - **Android app** — `magic8ball.apk` packages the live site as a Trusted Web Activity
   (see [Android app](#android-app)).
+- **Desktop apps** — native offline builds with Tauri 2 for Windows, Linux and macOS,
+  x64 and ARM64 (see [Desktop app](#desktop-app)).
 - **Self-host installer** — `INSTALL.sh` (macOS/Linux) and `INSTALL.ps1` (Windows) fetch
   the latest version from GitHub into a local web server.
 - **Version tracking** — `VERSION` is the source of truth for the app, the help page,
-  this README and the Android package.
+  this README, the Android package and the desktop builds.
 
 ## How to use it
 
@@ -126,6 +128,32 @@ automatically. The APK's `versionName` mirrors the web app's version (`VERSION`)
   for local use and are listed in `.gitignore`, so they are not committed or deployed
   (the Android folder holds the private signing key).
 
+## Desktop app
+
+Native offline builds of Magic 8 Ball using **Tauri 2** (2.13.1). The web app is copied
+into `tauri/src/` and embedded in the executable, so the desktop builds need no browser
+and no internet connection. The Tauri project lives in `tauri/`; see
+[`tauri/README.md`](tauri/README.md) for the build recipe (Windows, Linux via the VPS
+Docker container, macOS on a Mac, each for x64 and ARM64).
+
+| OS | Architecture | Files in this folder |
+| --- | --- | --- |
+| Windows | x64 | `magic8ball.exe` — standalone executable, no installer |
+| Windows | ARM64 | `magic8ball-arm64.exe` — standalone executable, no installer |
+| Linux | x64 | `magic8ball` (binary), `magic8ball.deb`, `magic8ball.rpm` |
+| Linux | ARM64 | `magic8ball-arm64` (binary), `magic8ball-arm64.deb`, `magic8ball-arm64.rpm` |
+| macOS | Apple Silicon | `magic8ball-arm64.dmg` (built on a Mac) |
+| macOS | Intel | `magic8ball.dmg` (built on a Mac) |
+
+- ARM64 deliverables always carry the `-arm64` suffix.
+- The version displayed in the app (on the help page) and stored in the packages is
+  synced from `VERSION` by `tauri/scripts/sync-web.sh`.
+- The desktop builds are refreshed on every app update, together with the APK and IPA,
+  so they stay in step with `VERSION`.
+- The macOS builds are produced on macOS only (Tauri needs the Xcode SDK); until they
+  are built on a Mac there are no `.dmg` files in the folder, and on macOS the web app
+  can still be used from Safari.
+
 ## Version history
 
 Versioning is semantic (`MAJOR.MINOR.PATCH`): new features bump the minor version, fixes
@@ -136,6 +164,11 @@ update, the same number must be updated in all of these places:
 2. The **Current version** line at the top of this README (`Current version: **X.Y.Z**`) and a new row in the [Version history](#version-history) table
 3. The version badge at the top of `help.html` and the `app-version` meta tags in `magic8ball.html` and `help.html`
 4. The Android `versionName` (via `magic8ball-android/build-apk.sh`, which reads `VERSION`)
+5. The Tauri desktop project — `tauri/scripts/sync-web.sh` copies the web app into
+   `tauri/src/` and writes `VERSION` into `package.json`, `package-lock.json`,
+   `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` and `src-tauri/Cargo.lock`;
+   then rebuild the desktop packages (`magic8ball.exe`, `magic8ball-arm64.exe`, the
+   Linux binaries/deb/rpm and, on a Mac, the `.dmg` files)
 
 The app was unversioned until 1.5.0. Earlier versions below are reconstructed from the
 repository history:
@@ -152,7 +185,7 @@ repository history:
 | 1.3.0 | 2026-11-26 | Restyled dark/light toggle switch with sun and moon icons and keyboard support; restyled help button |
 | 1.4.0 | 2026-12-06 | Mobile display: enlarged controls, ball sized to the screen, smaller answer circle; shake-to-answer with first-tap motion permission on iOS; new help page; `index.html` redirect with mobile viewport; refreshed ball artwork |
 | 1.4.1 | 2026-12-07 | README, SEO metadata and structured data |
-| 1.5.0 | 2026-12-23 | Version tracking (`VERSION`); version badge at the top of the help page; installers (`INSTALL.sh`, `INSTALL.ps1`); web manifest and icons; Android APK (`magic8ball.apk`) and iOS project (`magic8ball-ios`) |
+| 1.5.0 | 2026-12-23 | Version tracking (`VERSION`); version badge at the top of the help page; installers (`INSTALL.sh`, `INSTALL.ps1`); web manifest and icons; Android APK (`magic8ball.apk`) and iOS project (`magic8ball-ios`); Tauri desktop apps updated to Tauri 2.13.1 with the current web app embedded: standalone Windows exe (x64 + ARM64), Linux binary/deb/rpm (x64 + ARM64), macOS build instructions |
 
 ## Files
 
@@ -161,16 +194,19 @@ repository history:
 | `magic8ball.html` | The app (self-contained HTML/CSS/JS) |
 | `index.html` | Landing page that redirects to `magic8ball.html` with a mobile viewport |
 | `help.html` | Help, history, answers, tips and FAQ, with the version badge at the top |
-| `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), read by the release process and Android build |
+| `VERSION` | Current app version (semantic `MAJOR.MINOR.PATCH`), read by the release process, the Android build and the Tauri sync script |
 | `manifest.json`, `icons/` | Web app manifest and Android/PWA icons (192, 512, maskable 512) |
 | `magic8ball.apk` | Android Trusted Web Activity package of the live app |
+| `magic8ball.exe`, `magic8ball-arm64.exe` | Windows desktop builds (x64, ARM64) — standalone executables |
+| `magic8ball`, `magic8ball.deb`, `magic8ball.rpm` | Linux x64 desktop build: binary, Debian/Ubuntu and Fedora/RHEL packages |
+| `magic8ball-arm64`, `magic8ball-arm64.deb`, `magic8ball-arm64.rpm` | Linux ARM64 desktop build |
 | `INSTALL.sh` | Installer for macOS and Linux |
 | `INSTALL.ps1` | Installer for Windows |
 | `magic8ball.png` | The ball artwork |
 | `shake.wav` | Shake sound |
 | `favicon.png`, `favicon.ico` | Site icons |
 | `DEMO.html` | Demo page |
-| `tauri/` | Optional desktop wrapper (Tauri) |
+| `tauri/` | Tauri 2 desktop project (see [`tauri/README.md`](tauri/README.md)) |
 
 ## Running locally
 

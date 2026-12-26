@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Magic 8 Ball - Ask Questions Get Mystical Answers</title>
+    
+    <!-- Enhanced Meta Tags -->
+    <meta name="rating" content="general" />
+    <meta name="description" content="Ask any question and shake the Magic 8 Ball for mystical answers! Get instant guidance with 20 classic responses including positive, negative, and neutral predictions. Perfect for decision making and fun." />
+    <meta name="keywords" content="Magic 8 Ball, magic eight ball, fortune teller, mystical answers, decision maker, oracle ball, ask questions, fortune telling, divination tool, magic ball answers" />
+    <meta name="author" content="Radius.Center" />
+    <meta name="app-version" content="1.5.0" />
+    <meta name="distribution" content="Global" />
+    <meta name="robots" content="FOLLOW,INDEX" />
+    <meta name="theme-color" id="theme-color" content="#f0f0f0" />
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://radius.center/magic8ball/magic8ball.html">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Magic 8 Ball - Ask Questions Get Mystical Answers">
+    <meta property="og:description" content="Shake the Magic 8 Ball for instant mystical answers to your questions. 20 classic responses for guidance and fun.">
+    <meta property="og:url" content="https://radius.center/magic8ball/magic8ball.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Radius.Center">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://radius.center/magic8ball/magic8ball.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="900">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="Black Magic 8 Ball with its white answer window">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Magic 8 Ball - Mystical Answer Oracle">
+    <meta name="twitter:description" content="Ask questions and get mystical answers from the classic Magic 8 Ball">
+    <meta name="twitter:image" content="https://radius.center/magic8ball/magic8ball.png">
+    <meta name="twitter:image:alt" content="Black Magic 8 Ball with its white answer window">
+    
+    <!-- Language and Hreflang -->
+    <meta name="language" content="en">
+    <link rel="alternate" hreflang="en" href="https://radius.center/magic8ball/magic8ball.html">
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Magic 8 Ball Oracle",
+      "softwareVersion": "1.5.0",
+      "description": "Interactive Magic 8 Ball for getting mystical answers to your questions",
+      "url": "https://radius.center/magic8ball/magic8ball.html",
+      "image": "https://radius.center/magic8ball/magic8ball.png",
+      "screenshot": "https://radius.center/magic8ball/magic8ball.png",
+      "applicationCategory": "Entertainment",
+      "operatingSystem": "Web Browser",
+      "browserRequirements": "Requires JavaScript. Works in modern browsers on desktop and mobile.",
+      "isAccessibleForFree": true,
+      "inLanguage": "en",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "creator": {
+        "@type": "Organization",
+        "name": "Radius.Center",
+        "url": "https://radius.center"
+      },
+      "keywords": ["Magic 8 Ball", "fortune telling", "mystical answers", "decision maker", "oracle"],
+      "genre": ["Fortune Telling", "Entertainment", "Decision Making"],
+      "featureList": [
+        "20 classic Magic 8 Ball answers",
+        "Tap the ball or shake a phone to get an answer",
+        "Dark and light mode",
+        "Mobile-friendly layout"
+      ]
+    }
+    </script>
+    
+    <link rel="SHORTCUT ICON" href="favicon.png" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <link rel="manifest" href="manifest.json" />
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: Arial, sans-serif;
+            transition: background-color 0.3s;
+            touch-action: manipulation;
+        }
+        body.dark-mode {
+            background-color: #1a1a1a;
+        }
+        .hidden-title {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            overflow: hidden;
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            white-space: nowrap;
+            border: 0;
+        }
+        .magic-8-ball {
+            width: 600px;
+            height: 600px;
+            background-image: url('magic8ball.png');
+            background-size: cover;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .magic-8-ball::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 400px;
+            height: 80px;
+            background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 40%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+        }
+        body.dark-mode .magic-8-ball::after {
+            display: none;
+        }
+        .message {
+            width: 300px;
+            height: 300px;
+            --msg-size: 28px;
+            background-color: #000000;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3px;
+            text-align: center;
+            opacity: 0;
+            filter: blur(20px);
+            transform: translateY(50px);
+        }
+        .message.show {
+            animation: floatUp 2s ease-out forwards;
+        }
+        @keyframes floatUp {
+            0% {
+                font-size: 3px;
+                filter: blur(20px);
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                font-size: var(--msg-size);
+                filter: blur(0px);
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        .shake {
+            animation: shake 0.5s;
+        }
+        @keyframes shake {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+        .toggle-switch {
+            position: absolute;
+            top: 20px;
+            right: 90px;
+            display: inline-block;
+            width: 50px;
+            height: 25px;
+            background-color: #ccc;
+            border-radius: 25px;
+            cursor: pointer;
+        }
+        .toggle-switch::before {
+            content: "";
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 21px;
+            height: 21px;
+            background-color: #fff;
+            border-radius: 50%;
+            transition: transform 0.5s;
+            z-index: 1;
+        }
+        .toggle-switch.active {
+            background-color: #5555ff;
+        }
+        .toggle-switch.active::before {
+            transform: translateX(25px);
+        }
+        .toggle-switch .mode-icon {
+            position: absolute;
+            top: 50%;
+            z-index: 0;
+            width: 12px;
+            height: 12px;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .toggle-switch .sun { right: 6px; color: #ffd75e; }
+        .toggle-switch .moon { left: 6px; color: #ffffff; }
+        .toggle-switch:focus-visible { outline: 2px solid #5555ff; outline-offset: 2px; }
+        .help-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            height: 25px;
+            box-sizing: border-box;
+            padding: 0 14px;
+            margin: 0;
+            font-size: 13px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            color: #333;
+            transition: background-color 0.3s;
+        }
+        .help-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .dark-mode .help-btn {
+            background-color: #444;
+            color: #fff;
+            border: 1px solid #555;
+            border-top-color: #888;
+            border-left-color: #888;
+        }
+        @media (max-width: 600px), (pointer: coarse) {
+            .help-btn {
+                top: 12px;
+                right: 10px;
+                width: 48px;
+                height: 48px;
+                padding: 0;
+                font-size: 22px;
+            }
+            .toggle-switch {
+                top: 17px;
+                right: 68px;
+                width: 64px;
+                height: 38px;
+                border-radius: 38px;
+            }
+            .toggle-switch::before {
+                top: 3px;
+                left: 2px;
+                width: 30px;
+                height: 30px;
+            }
+            .toggle-switch.active::before { transform: translateX(28px); }
+            .toggle-switch .mode-icon { width: 17px; height: 17px; }
+            .toggle-switch .sun { right: 9px; }
+            .toggle-switch .moon { left: 9px; }
+            .magic-8-ball {
+                width: min(600px, 92vw, 80vh);
+                height: min(600px, 92vw, 80vh);
+            }
+            .magic-8-ball::after {
+                width: 67%;
+                height: 13%;
+                bottom: -8%;
+            }
+            .message {
+                width: 50%;
+                height: 50%;
+                --msg-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1 class="hidden-title">Magic 8 Ball</h1>
+    <div id="dark-mode-toggle" class="toggle-switch" role="switch" aria-checked="false" aria-label="Dark mode" tabindex="0">
+        <svg class="mode-icon sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><g stroke="currentColor" stroke-width="1.1" stroke-linecap="round"><path d="M8 1.4v1.4M8 13.2v1.4M1.4 8h1.4M13.2 8h1.4M3.1 3.1l1 1M11.9 11.9l1 1M12.9 3.1l-1 1M4.1 11.9l-1 1"/></g></svg>
+        <svg class="mode-icon moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.4 9.7A5.7 5.7 0 0 1 6.3 2.6a5.8 5.8 0 1 0 7.1 7.1z" fill="currentColor"/></svg>
+    </div>
+    <a href="help.html" class="help-btn" title="Help Documentation" aria-label="Help Documentation">?</a>
+    <div class="magic-8-ball" id="magic8Ball">
+        <div class="message" id="message"></div>
+    </div>
+
+    <script>
+		const magic8Ball = document.getElementById('magic8Ball');
+		const messageElement = document.getElementById('message');
+		const darkModeToggle = document.getElementById('dark-mode-toggle');
+		const body = document.body;
+
+		const messages = [
+		    "It is certain",
+		    "It is decidedly so",
+		    "Without a doubt",
+		    "Yes definitely",
+		    "You may rely on it",
+		    "As I see it, yes",
+		    "Most likely",
+		    "Outlook good",
+		    "Yes",
+		    "Signs point to yes",
+		    "Reply hazy, try again",
+		    "Ask again later",
+		    "Better not tell you now",
+		    "Cannot predict now",
+		    "Concentrate and<br>ask again",
+		    "Don't count on it",
+		    "My reply is no",
+		    "My sources say no",
+		    "Outlook not so good",
+		    "Very doubtful"
+		];
+
+		function getRandomMessage() {
+		    return messages[Math.floor(Math.random() * messages.length)];
+		}
+
+		function shakeBall() {
+		    shakeSound.play();
+		    magic8Ball.classList.add('shake');
+		    messageElement.classList.remove('show');
+		    messageElement.style.opacity = 0;
+		    
+		    setTimeout(() => {
+		        magic8Ball.classList.remove('shake');
+		        messageElement.innerHTML = getRandomMessage();
+		        messageElement.classList.add('show');
+		    }, 500);
+		}
+
+		function applyToggleState(dark) {
+		    body.classList.toggle('dark-mode', dark);
+		    darkModeToggle.classList.toggle('active', dark);
+		    darkModeToggle.setAttribute('aria-checked', dark ? 'true' : 'false');
+		    document.getElementById('theme-color').content = dark ? '#1a1a1a' : '#f0f0f0';
+		}
+
+		darkModeToggle.addEventListener('click', () => {
+		    const dark = !body.classList.contains('dark-mode');
+		    applyToggleState(dark);
+		    localStorage.setItem('darkMode', dark ? 'true' : 'false');
+		});
+
+		darkModeToggle.addEventListener('keydown', (e) => {
+		    if (e.key === 'Enter' || e.key === ' ') {
+		        e.preventDefault();
+		        darkModeToggle.click();
+		    }
+		});
+
+		magic8Ball.addEventListener('click', shakeBall);
+
+		let lastMotion = null;
+		let lastShakeAt = 0;
+		let strongSamples = 0;
+		let motionActive = false;
+		const SHAKE_SPEED_THRESHOLD = 1200;
+
+		function onDeviceMotion(e) {
+		    const acc = e.accelerationIncludingGravity || e.acceleration;
+		    if (!acc || acc.x === null) return;
+		    const now = Date.now();
+		    if (lastMotion) {
+		        const dt = now - lastMotion.t;
+		        if (dt > 0) {
+		            const dx = acc.x - lastMotion.x;
+		            const dy = acc.y - lastMotion.y;
+		            const dz = acc.z - lastMotion.z;
+		            const speed = Math.sqrt(dx * dx + dy * dy + dz * dz) / dt * 1000;
+		            strongSamples = speed > SHAKE_SPEED_THRESHOLD ? strongSamples + 1 : 0;
+		            if (strongSamples >= 2 && now - lastShakeAt > 1500) {
+		                lastShakeAt = now;
+		                strongSamples = 0;
+		                shakeBall();
+		            }
+		        }
+		    }
+		    lastMotion = { x: acc.x, y: acc.y, z: acc.z, t: now };
+		}
+
+		function startShakeDetection() {
+		    if (motionActive) return;
+		    motionActive = true;
+		    window.addEventListener('devicemotion', onDeviceMotion);
+		}
+
+		if (typeof DeviceMotionEvent !== 'undefined') {
+		    if (typeof DeviceMotionEvent.requestPermission === 'function') {
+		        // iOS (all browsers use WebKit) needs a user gesture to grant motion access
+		        DeviceMotionEvent.requestPermission().then((state) => {
+		            if (state === 'granted') startShakeDetection();
+		        }).catch(() => {});
+		        document.addEventListener('click', () => {
+		            if (motionActive) return;
+		            DeviceMotionEvent.requestPermission().then((state) => {
+		                if (state === 'granted') startShakeDetection();
+		            }).catch(() => {});
+		        }, { once: true });
+		    } else {
+		        startShakeDetection();
+		    }
+		}
+
+		// Apply dark mode setting on page load
+		applyToggleState(localStorage.getItem('darkMode') === 'true');
+    </script>
+<audio id="shakeSound" src="shake.wav" preload="auto" volume="0.1"></audio>
+</body>
+</html>
